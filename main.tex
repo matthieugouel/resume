@@ -1,338 +1,245 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% "ModernCV" CV and Cover Letter
-% LaTeX Template
-% Version 1.11 (19/6/14)
-%
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
-%
-% Original author:
-% Xavier Danaux (xdanaux@gmail.com)
-%
-% License:
-% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
-%
-% Important note:
-% This template requires the moderncv.cls and .sty files to be in the same
-% directory as this .tex file. These files provide the resume style and themes
-% used for structuring the document.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Resume of Matthieu Gouel. Build with: latexmk -pdf main.tex
+\documentclass[10pt,a4paper]{article}
 
-%-------------------------------------------------------------------------------------
-%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
-%-------------------------------------------------------------------------------------
+%------------------------------------------------------------------------------
+%	PACKAGES AND LAYOUT
+%------------------------------------------------------------------------------
 
-\documentclass[11pt,a4paper,sans]{moderncv} % Font sizes: 10, 11, or 12; paper sizes: a4paper, letterpaper, a5paper, legalpaper, executivepaper or landscape; font families: sans or roman
-
-\moderncvstyle{banking} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
-\moderncvcolor{blue} % CV color - options include: 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
-
-
-\usepackage[scale=0.90,bmargin=1.5cm,footnotesep=0.5cm]{geometry}
-
-\usepackage[american]{babel}
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[american]{babel}
+\usepackage[default,semibold]{sourcesanspro}
+\usepackage[top=1.4cm,bottom=1.4cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
 
-\AfterPreamble{\hypersetup{
-    colorlinks = true,
-    urlcolor = [RGB]{36,34,79},
-    linkcolor = gray,
-}}
+\definecolor{accent}{RGB}{0,72,140}
+\definecolor{ink}{RGB}{33,37,41}
+\definecolor{muted}{RGB}{105,112,120}
+\definecolor{rule}{RGB}{200,205,210}
 
-\definecolor{ultramarine}{RGB}{0,32,96}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.07}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
 
-% Use the same color for the first name as the last name
-\colorlet{firstnamecolor}{lastnamecolor}
+% Page footer: name and page number, small and muted
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\color{muted}Matthieu Gouel \,·\, \thepage/\pageref*{LastPage}}
 
+% Section titles: small uppercase, accent color, thin rule
+\titleformat{\section}
+  {\color{accent}\normalsize\bfseries}
+  {}{0pt}{\MakeUppercase}[\vspace{1pt}{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
 
-%-------------------------------------------------------------------------------------
-%	NAME AND CONTACT INFORMATION SECTION
-%-------------------------------------------------------------------------------------
+% Compact bullets
+\setlist[itemize]{leftmargin=1.1em,label={\color{accent}\scriptsize$\bullet$},
+  topsep=2pt,itemsep=1pt,parsep=0pt}
 
-\firstname{Matthieu}
-\familyname{Gouel}
+%------------------------------------------------------------------------------
+%	COMMANDS
+%------------------------------------------------------------------------------
 
-\title{Senior Systems Engineer}
-% \address{}{}
-% \mobile{}
-\email{matthieu.gouel@protonmail.com}
-\social[github]{matthieugouel}
-\social[linkedin]{matthieugouel}
+% \employer{Organization}{Location}
+\newcommand{\employer}[2]{%
+  \vspace{5pt}{\large\bfseries #1}\hfill{\small\color{muted}#2}\par\vspace{1pt}}
 
+% \role{Title}{Dates}: a role under the current employer
+\newcommand{\role}[2]{%
+  {\bfseries\color{accent}#1}\hfill{\small\color{muted}#2}\par}
 
-%-------------------------------------------------------------------------------------
+% \job{Title}{Organization}{Location}{Dates}: a single-role employer
+\newcommand{\job}[4]{%
+  \vspace{5pt}{\bfseries\color{accent}#1}\,\,{\color{muted}·}\,\,{\bfseries #2}%
+  \hfill{\small\color{muted}#3 \,·\, #4}\par}
+
+% \pub{Venue}{Title}{Authors}
+\newcommand{\pub}[3]{%
+  \par\noindent{\hypersetup{urlcolor=ink}%
+  \parbox[t]{2.15cm}{\strut\small\bfseries\color{accent}#1}%
+  \parbox[t]{\dimexpr\linewidth-2.15cm\relax}{%
+    \strut\bfseries #2\\[1pt]{\small\mdseries\color{muted}#3}}}\par\vspace{4pt}}
+
+% \skill{Label}{Content}
+\newcommand{\skill}[2]{%
+  \par\noindent\parbox[t]{2.5cm}{\bfseries #1}%
+  \parbox[t]{\dimexpr\linewidth-2.5cm\relax}{#2}\par\vspace{3pt}}
+
+\newcommand{\me}{\textbf{M Gouel}}
+
+%------------------------------------------------------------------------------
+%	DOCUMENT
+%------------------------------------------------------------------------------
 
 \begin{document}
-% \vspace*{-15mm}
-\makecvtitle
 
-%-------------------------------------------------------------------------------------
-%	WORK EXPERIENCE SECTION
-%-------------------------------------------------------------------------------------
-% \vspace*{-10mm}
+% Header
+\begin{center}
+  {\fontsize{26}{28}\selectfont\bfseries Matthieu Gouel}\\[5pt]
+  {\large\color{accent}Senior Systems Engineer \,·\, Ph.D. in Computer Science}\\[6pt]
+  {\small\color{muted}\hypersetup{urlcolor=muted}%
+  \faEnvelope[regular]~\href{mailto:matthieu.gouel@protonmail.com}{matthieu.gouel@protonmail.com}\quad
+  \faGlobe~\href{https://matthieugouel.name}{matthieugouel.name}\quad
+  \faGithub~\href{https://github.com/matthieugouel}{matthieugouel}\quad
+  \faLinkedin~\href{https://www.linkedin.com/in/matthieugouel}{matthieugouel}}
+\end{center}
+
+\vspace{-2pt}
+{\small At Cloudflare I lead network device observability, which covers how BGP/BMP, sFlow, RPKI and device
+state data are collected, stored and used. I founded and preside over nxthdr, a non-profit network that opens real
+peering and measurement to researchers and students. Ph.D. in Internet measurement, with papers at ACM CCS, ACM IMC,
+PAM, TMA and ACM CCR.}
+
+%------------------------------------------------------------------------------
 \section{Experience}
 
-\vspace*{+2mm}
-\cventry{2026--Present}{Senior Systems Engineer}{Cloudflare}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Still part of the Network Development team, now leading the collection, storage, and usage of Cloudflare's network datasets such as \textbf{sFlow}, \textbf{BGP/BMP}, \textbf{RPKI} and network device states.
-}
-\vspace*{+1mm}
+\employer{Cloudflare}{Paris, France}
+\role{Senior Systems Engineer, Network Development}{2026 -- Present}
 \begin{itemize}
-    \item Surfacing these datasets to network operators and automation tools through UIs, services, and \textbf{MCP} servers.
-    \item Powering a growing set of \textbf{AI-powered} services on top of these datasets to reduce toil, accelerate workflows, and enable more reliable network operations.
-\end{itemize}}
-
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2023--2026}{Systems Engineer}{Cloudflare}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Part of the Network Development team, focused on enhancing the observability and resilience of Cloudflare's network.
-}
-\vspace*{+1mm}
+  \item Lead the network device observability projects as subject-matter expert, covering the collection, storage
+        and use of \textbf{BGP/BMP}, \textbf{sFlow}, \textbf{RPKI} and network device state data.
+  \item Surface these datasets to network operators and automation through UIs, services and \textbf{MCP} servers.
+  \item Build \textbf{AI-powered} services on top of them to reduce toil, accelerate workflows and make network
+        operations more reliable.
+\end{itemize}
+\vspace{3pt}
+\role{Systems Engineer, Network Development}{2023 -- 2026}
 \begin{itemize}
-    \item Built and operated the \textbf{sFlow}, \textbf{BGP/BMP}, and \textbf{RPKI} pipelines delivering critical data to network operators and automation tools.
-    \item Maintained systems that monitor network devices and developed solutions to streamline network maintenance and upgrades.
-    \item Three-month program with Cloudflare's research team between September and December 2023. Analyzing Internet \textbf{network anomalies and outages} based on multiple data sources such as traffic data, traceroute data, BGP updates, and more.
-\end{itemize}}
+  \item Built and operated the \textbf{sFlow}, \textbf{BGP/BMP} and \textbf{RPKI} pipelines that deliver critical
+        data to network operators and automation tools.
+  \item Maintained the systems that monitor network devices, and built tooling to streamline network maintenance
+        and upgrades.
+  \item Spent three months with Cloudflare Research (Sept.--Dec. 2023) analyzing Internet \textbf{anomalies and
+        outages} from traffic, traceroute and BGP data.
+\end{itemize}
 
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2020--2023}{Ph.D. Student}{Sorbonne Université}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Within the Network Performance Analysis (NPA) team at the LIP6 lab, also affiliated with LINCS lab, under the guidance of Dr. Olivier Fourmaux and Dr. Timur Friedman. My research focused on analyzing Internet features through active and passive measurements. This included studying the IP-level, router-level, and AS-level topology, as well as geolocating infrastructure IP addresses.
-}
-\vspace*{+1mm}
+\employer{\href{https://nxthdr.dev}{\color{ink}nxthdr}}{France}
+\role{Founder \& President}{2024 -- Present}
 \begin{itemize}
-\item Development of a multi vantage-points measurement platform for IP-level Internet topology discovery using \textbf{Python}, \textbf{ClickHouse}, \textbf{Redis}, \textbf{JavaScript} and \textbf{AWS/GCP} cloud infrastructures.
-\item Development of a \textbf{reinforcement learning algorithm} to allocate probing directives more efficiently.
-\item Development of a framework for large-scale traceroute processing.
-\item Analysis of the dynamics of an IP geolocation database.
-\item Study of \textbf{topology dynamics} and \textbf{measurement ethics} at Naval Postgraduate School (Monterey, CA).
-\item Co-organizer of LINCS Internet Measurements reading group.
-\end{itemize}}
+  \item Founded and preside over a non-profit (\emph{association loi 1901}) operating open network infrastructure for
+        Internet experimentation and education from its own autonomous system, \textbf{AS215011}. All code is open
+        source and all data is in the public domain.
+  \item Make real \textbf{peering} accessible for experiments and learning. With \textbf{PeerLab}, researchers and
+        students lease IPv6 prefixes, announce them and peer at \textbf{Internet exchange points} through AS215011.
+  \item Designed and operate the network, with \textbf{BGP} peering at multiple IXPs, unicast and anycast probing
+        with \textbf{Saimiris}, and \textbf{BMP}, \textbf{sFlow} and probe-reply pipelines into public datasets.
+  \item Wrote most of the software stack in \textbf{Rust} (see Open Source). The platform ran the IXP route-server
+        hijack experiments published at \textbf{ACM CCS 2026}.
+\end{itemize}
 
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2019--2020}{Research Engineer}{LIP6}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Worked in the Network Performance Analysis (NPA) team of the LIP6 laboratory and specifically in the Dioptra research group.
-    Helped in the engineering of ongoing research projects in \textbf{Python} and \textbf{C++},
-    developed and maintained measurement infrastructure in a production environment
-    using \textbf{Docker}, \textbf{Kubernetes} and \textbf{GitHub Actions}.
-}
-\vspace*{+1mm}
+\employer{Sorbonne Université, LIP6}{Paris, France}
+\role{Ph.D. Student, Network Performance Analysis team}{2020 -- 2023}
 \begin{itemize}
-\item Participated in ongoing research about IP-level Internet topology, IP geolocation and Alias Resolution.
-\item Building and maintaining the network measurement infrastructure.
-\end{itemize}}
-
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2018--2019}{DevOps Engineer}{Société Générale}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Worked inside an agile software development team for a global private cloud development project.
-    This team was responsible for network-oriented capabilities of the cloud.
-    I was the lead developer of the team and built APIs in \textbf{Python} which communicate with Avi Networks appliances.
-    I also developed and open-sourced a \textbf{Python} package to facilitate API end-to-end testing.
-}
-\vspace*{+1mm}
+  \item Internet measurement research (IP, router and AS-level topology, IP geolocation), advised by
+        Olivier Fourmaux and Timur Friedman; also affiliated with the LINCS lab.
+  \item Built \textbf{Iris}, a multi-vantage-point topology measurement platform (\textbf{Python},
+        \textbf{ClickHouse}, \textbf{Redis}, \textbf{AWS/GCP}), and \textbf{Zeph}, a reinforcement-learning
+        scheduler that allocates probing across vantage points.
+  \item Built \textbf{MetaTrace}, a framework for large-scale traceroute processing, and studied the stability of
+        IP geolocation databases.
+  \item Visiting researcher at the Naval Postgraduate School (Monterey, CA), working on topology dynamics and
+        measurement ethics.
+  \item Teaching assistant in network architecture, Internet measurements, routing and programming (2019--2022,
+        60 to 100~h/year). Co-organizer of the LINCS Internet Measurements reading group.
+\end{itemize}
+\vspace{3pt}
+\role{Research Engineer, Dioptra group}{2019 -- 2020}
 \begin{itemize}
-\item Development of APIs in \textbf{Python} providing SDN capabilities for the internal private cloud.
-\item CI/CD of programming projects using \textbf{GitHub Actions}, \textbf{Ansible} and \textbf{Jenkins}.
-\item Organized according to Scrum and SAFe agile methodologies.
-\end{itemize}}
+  \item Engineering for research on IP topology, IP geolocation and alias resolution (\textbf{Python},
+        \textbf{C++}); built and ran the measurement infrastructure (\textbf{Docker}, \textbf{Kubernetes},
+        \textbf{GitHub Actions}).
+\end{itemize}
 
-%------------------------------------------------
-\newpage
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2016--2018}{Network-oriented Software Engineer}{French Ministry for Armed Forces}{Paris, France}{}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Worked in a team managing network infrastructure for Data-Centers and Campus.
-    My main role was to bring development skills to automate network infrastructure deployment and maintenance in operational conditions.
-    I also participated to networking troubleshooting and on-call duty periods.
-}
-\vspace*{+1mm}
+\employer{Société Générale}{Paris, France}
+\role{DevOps Engineer}{2018 -- 2019}
 \begin{itemize}
-\item Development of network automation software in Data-Center and Campus networks in \textbf{Python}, \textbf{Go} and \textbf{JavaScript}.
-\item Deployment with \textbf{Docker}, \textbf{Kubernetes} and \textbf{GitLab CI}.
-\item Network administration and development in production environment.
-\end{itemize}}
+  \item Lead developer of the team in charge of the network capabilities of the group's private cloud. Built SDN
+        APIs in \textbf{Python} driving Avi Networks appliances, with CI/CD on \textbf{GitHub Actions},
+        \textbf{Ansible} and \textbf{Jenkins}.
+  \item Wrote and open-sourced Spintest, a Python package for end-to-end API testing.
+\end{itemize}
 
-%------------------------------------------------
-\section{}  % Separator between jobs and internships
-%------------------------------------------------
-
-\vspace*{+2mm}
-\cventry{2016}{Network-oriented Software Intern}{French Ministry for Armed Forces}{Paris, France}{6 months}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Internship at the end of the engineering school.
-    The project was to develop a proof-of-concept networking solution to do routing in Data-Centers with BGP on Cisco/Arista hardware.
-    The solution had to be automated using \textbf{Python}, \textbf{Ansible} and Zero-Touch provisioning.
-}
-\vspace*{+1mm}
+\vspace{5pt}\noindent\begin{minipage}{\linewidth}
+\employer{French Ministry for the Armed Forces}{Paris, France}
+\role{Network Software Engineer}{2016 -- 2018}
 \begin{itemize}
-\item Automation of a BGP "Top of Rack" solution into Data-Centers.
-\end{itemize}}
+  \item Automated deployment and maintenance of data-center and campus networks (\textbf{Python}, \textbf{Go},
+        \textbf{JavaScript}; \textbf{Docker}, \textbf{Kubernetes}, \textbf{GitLab CI}); network troubleshooting
+        and on-call duty.
+  \item During a six-month internship (2016), automated BGP top-of-rack routing in data centers on Cisco and Arista
+        hardware, with \textbf{Python}, \textbf{Ansible} and zero-touch provisioning.
+\end{itemize}
+\end{minipage}
 
-%------------------------------------------------
-
-
-\cventry{2015}{Software Intern}{EBRC}{Luxembourg}{3 months}{
-\vspace*{+1mm}
-\textcolor{ultramarine}{
-    Internship during the second year of engineering school.
-    The project was to develop a knowledge system to help security operators to keep track of internal procedures.
-    Developed in \textbf{Python} and \textbf{JavaScript}.
-}
-\vspace*{+1mm}
+\vspace{5pt}\noindent\begin{minipage}{\linewidth}
+\employer{EBRC}{Luxembourg}
+\role{Software Intern}{2015}
 \begin{itemize}
-\item Development of a knowledge database system for security operations in a Security Operation Center.
-\item Integration in a production environment.
-\end{itemize}}
+  \item Knowledge base for the operators of a Security Operations Center (\textbf{Python}, \textbf{JavaScript}).
+\end{itemize}
+\end{minipage}
 
-%-------------------------------------------------------------------------------------
-%	EDUCATION SECTION
-%-------------------------------------------------------------------------------------
-
-% \newpage
+%------------------------------------------------------------------------------
 \section{Education}
 
-\cventry{2020--2023}{\href{https://www.sorbonne-universite.fr/en}{Sorbonne Université}, Paris, France}{Ph.D.}{Computer Science}{}{}
-\cventry{2013--2016}{\href{https://telecomnancy.univ-lorraine.fr/?lang=en}{Télécom Nancy}, Nancy, France}{\href{https://en.wikipedia.org/wiki/Grande_école}{Masters degree} (Diplôme d'ingénieur)}{Networks and Security}{}{}
-\cventry{2010--2013}{Blaise Pascal School, Rouen, France}{\href{https://en.wikipedia.org/wiki/Classe_préparatoire_aux_grandes_écoles}{Preparatory Classes}}{
-Physics, Technology and Engineering Science}{}{}
+\job{Ph.D. in Computer Science}{\href{https://theses.hal.science/tel-04164622v1/document}{\color{ink}Sorbonne Université}}{Paris, France}{2020 -- 2023}
+{\small\color{muted}Thesis on \emph{Internet-Scale Route Tracing Capture and Analysis}.}\par
+\job{Engineering degree (M.Sc.)}{Télécom Nancy}{Nancy, France}{2013 -- 2016}
+{\small\color{muted}Specialization in networks and security.}\par
+\job{\href{https://en.wikipedia.org/wiki/Classe_pr\%C3\%A9paratoire_aux_grandes_\%C3\%A9coles}{\color{accent}CPGE}, engineering school entrance program}{Lycée Blaise Pascal}{Rouen, France}{2010 -- 2013}
+{\small\color{muted}Intensive mathematics and physics program preparing for the French engineering school exams.}\par
 
-%-------------------------------------------------------------------------------------
-%	PUBLICATION SECTION
-%-------------------------------------------------------------------------------------
-
+%------------------------------------------------------------------------------
 \section{Publications}
 
-\href{https://hal.science/hal-05728062/document}{\textbf{Exploiting Vulnerabilities at IXP Route Servers to Perform Stealth BGP Hijacks}}\\
-G Rimlinger, J Pereira, \textbf{M Gouel}, O Fourmaux, T Friedman, P Marcos, R A Ferreira, C Pelsser, K Vermeulen\\
-ACM Conference on Computer and Communications Security (CCS), 2026
+\pub{CCS 2026}{\href{https://hal.science/hal-05728062/document}{Exploiting Vulnerabilities at IXP Route Servers to Perform Stealth BGP Hijacks}}
+  {G Rimlinger, J Pereira, \me, O Fourmaux, T Friedman, P Marcos, R A Ferreira, C Pelsser, K Vermeulen}
+\pub{CoRes 2026}{\href{https://hal.science/hal-05602838/}{nxthdr: une plateforme de nouvelle génération pour les mesures Internet}}
+  {\me, M Mouchet, K Vermeulen}
+\pub{IMC 2023}{\href{https://hal.science/hal-04215113/document}{Replication: Towards a Publicly Available Internet Scale IP Geolocation Dataset}}
+  {O Darwich, H Rimlinger, M Dreyfus, \me, K Vermeulen}
+\pub{IMC 2023}{\href{https://hal.science/hal-04218315v1/document}{Poster: Towards a Publicly Available Framework to Process Traceroutes with MetaTrace}}
+  {\me, O Darwich, M Mouchet, K Vermeulen}
+\pub{CoNEXT 2023}{\href{https://dl.acm.org/doi/abs/10.1145/3630202.3630232}{To Probe or Not to Probe? Reconciling High Speed Probing with Ethical Probing} {\small\color{muted}(Student Workshop)}}
+  {H Rimlinger, K Vermeulen, \me, O Fourmaux, T Friedman}
+\pub{CoRes 2023}{\href{https://hal.science/hal-04090683v1/document}{Vers des mesures haute fréquence d'internet plus éthiques}}
+  {\me, K Vermeulen, H Rimlinger, O Fourmaux, T Friedman}
+\pub{CCR 2022}{\href{https://hal.science/hal-03597580/document}{Zeph \& Iris Map the Internet: A Resilient Reinforcement Learning Approach to Distributed IP Route Tracing}}
+  {\me, K Vermeulen, M Mouchet, J P Rohrer, O Fourmaux, T Friedman}
+\pub{CoRes 2022}{\href{https://hal.science/hal-03656974/document}{Zeph \& Iris cartographient l'internet}}
+  {\me, K Vermeulen, M Mouchet, J P Rohrer, O Fourmaux, T Friedman}
+\pub{TMA 2021}{\href{https://dl.ifip.org/db/conf/tma/tma2021/tma2021-paper2.pdf}{IP Geolocation Database Stability and Implications for Network Research}}
+  {\me, K Vermeulen, O Fourmaux, T Friedman, R Beverly}
+\pub{PAM 2020}{\href{https://arxiv.org/pdf/2002.00252.pdf}{Alias Resolution Based on ICMP Rate Limiting}}
+  {K Vermeulen, B Ljuma, V Addanki, \me, O Fourmaux, T Friedman, R Rejaie}
 
-\vspace{0.25cm}
-\href{https://hal.science/hal-05602838/}{\textbf{nxthdr: une plateforme de nouvelle génération pour les mesures Internet}}\\
-\textbf{M Gouel}, M Mouchet, K Vermeulen\\
-CoRes, 2026
-
-\vspace{0.25cm}
-\href{https://dl.acm.org/doi/abs/10.1145/3630202.3630232}{\textbf{To Probe or Not to Probe? Reconciling High Speed Probing with Ethical Probing}}\\
-H Rimlinger, K Vermeulen, \textbf{M Gouel}, O Fourmaux, T Friedman\\
-ACM CoNext (Student Workshop), 2023
-
-\vspace{0.25cm}
-\href{https://hal.science/hal-04215113/document}{\textbf{Replication: Towards a Publicly Available Internet scale IP Geolocation Dataset}}\\
-O Darwich, H Rimlinger, M Dreyfus, \textbf{M Gouel}, K Vermeulen\\
-ACM Internet Measurement Conference (IMC), 2023
-
-\vspace{0.25cm}
-\href{https://hal.science/hal-04218315v1/document}{\textbf{Poster: Towards a Publicly Available Framework to Process Traceroutes with MetaTrace}}\\
-\textbf{M Gouel}, O Darwich, M Mouchet, K Vermeulen\\
-ACM Internet Measurement Conference (IMC), 2023
-
-\newpage
-\href{https://hal.science/hal-04090683v1/document}{\textbf{Vers des mesures haute fréquence d'internet plus éthiques}}\\
-\textbf{M Gouel}, K Vermeulen, H Rimlinger, O Fourmaux, T Friedman\\
-CoRes, 2023
-
-\vspace{0.25cm}
-\href{https://hal.science/hal-03656974/document}{\textbf{Zeph \& Iris cartographient l’internet}}\\
-\textbf{M Gouel}, K Vermeulen, M Mouchet, J P Rohrer, O Fourmaux, T Friedman\\
-CoRes, 2022
-
-\vspace{0.25cm}
-\href{https://hal.science/hal-03597580/document}{\textbf{Zeph \& Iris map the internet: A resilient reinforcement learning approach to distributed IP route tracing}}\\
-\textbf{M Gouel}, K Vermeulen, M Mouchet, J P Rohrer, O Fourmaux, T Friedman\\
-ACM SIGCOMM Computer Communication Review (CCR), 2022
-
-\vspace{0.25cm}
-\href{https://dl.ifip.org/db/conf/tma/tma2021/tma2021-paper2.pdf}{\textbf{IP Geolocation Database Stability and Implications for Network Research}}\\
-\textbf{M Gouel}, K Vermeulen, O Fourmaux, T Friedman, R Beverly\\
-Network Traffic Measurement and Analysis Conference (TMA), 2021
-
-\vspace{0.25cm}
-\href{https://arxiv.org/pdf/2002.00252.pdf}{\textbf{Alias Resolution Based on ICMP Rate Limiting}} \\
-K Vermeulen, B Ljuma, V Addanki, \textbf{M Gouel}, O Fourmaux, T Friedman, R Rejaie\\
-Passive and Active Measurement Conference (PAM), 2020
-
-%-------------------------------------------------------------------------------------
-%	OPEN-SOURCE SECTION
-%-------------------------------------------------------------------------------------
-
+%------------------------------------------------------------------------------
 \section{Open Source}
 
-\faGithub~\href{https://github.com/matthieugouel}{https://github.com/matthieugouel}
+\skill{Network data}{\href{https://github.com/nxthdr/risotto}{risotto} (\textbf{BMP} collector),
+  \href{https://github.com/nxthdr/pesto}{pesto} and \href{https://github.com/nxthdr/sflow-parser}{sflow-parser}
+  (\textbf{sFlow} collector and parser), \href{https://github.com/nxthdr/ipfix-parser}{ipfix-parser} (\textbf{IPFIX}),
+  \href{https://github.com/nxthdr/rtr-validator}{rtr-validator} and \href{https://github.com/nxthdr/rovcheck}{rovcheck}
+  (\textbf{RPKI} origin validation). In \emph{Rust}.}
+\skill{Platforms}{\href{https://github.com/nxthdr/peerlab}{PeerLab} (peering at IXPs for experiments and teaching)
+  and \href{https://github.com/nxthdr/saimiris}{Saimiris} (distributed unicast and anycast probing), for nxthdr.
+  \href{https://github.com/dioptra-io/iris}{Iris}, \href{https://github.com/dioptra-io/zeph}{Zeph}
+  and \href{https://github.com/dioptra-io/metatrace}{MetaTrace}, from my Ph.D., in \emph{Python}.}
 
-\vspace{+0.25cm}
-\textbf{Network infrastructure platform for Internet research and education}\\
-\href{https://github.com/nxthdr}{nxthdr} (mostly in \emph{Rust}): a non-profit platform operating a global network infrastructure for worldwide active measurements and \textbf{BGP} peering from its own autonomous system, with all tools open source and datasets in the public domain (more \href{https://nxthdr.dev/}{here}).
-
-\vspace{+0.25cm}
-\textbf{High-speed Internet-scale measurement platform}\\
-\href{https://github.com/dioptra-io/iris}{Iris} (in \emph{Python}): allows performing Internet-scale multi vantage-points IP-level measurements.
-
-\vspace{+0.25cm}
-\textbf{Reinforcement learning algorithm}\\
-\href{https://github.com/dioptra-io/zeph}{Zeph} (in \emph{Python}): maximize the coverage of IP-level topology measurements.
-
-\vspace{+0.25cm}
-\textbf{API end-to-end testing}\\
-\href{https://github.com/societe-generale/spintest}{Spintest} (in \emph{Python}): package to easily perform functional scenarios to test APIs.
-
-\vspace{+0.25cm}
-\textbf{Hobby projects}\\
-\href{https://github.com/matthieugouel/gibica}{Gibica} (in \emph{Python}) and \href{https://github.com/matthieugouel/bjorn}{Bjorn} (in \emph{Rust}): toy programming languages interpreters. \\
-\href{https://github.com/matthieugouel/alchina}{Alchina} (in \emph{Python}): implementation of classic machine learning algorithms.
-
-%-------------------------------------------------------------------------------------
-%	TEACHING SECTION
-%-------------------------------------------------------------------------------------
-
-\section{Teaching}
-
-\cventry{2019, 2020, 2021, 2022}{Master's degree program}{Networks Architecture}{Sorbonne Université}{Teaching assistant (40h/year)}{}
-\cventry{2019, 2020, 2021}{Master's degree program}{Internet Measurements}{Sorbonne Université}{Teaching assistant (28h/year)}{}
-\cventry{2019}{Master's degree program}{Routing in networks}{Sorbonne Université}{Teaching assistant (36h/year)}{}
-\cventry{2022}{Licentiate degree program}{Programming elements}{Sorbonne Université}{Teaching assistant (20h/year)}{}
-
-%-------------------------------------------------------------------------------------
-%	CERTIFICATIONS SECTION
-%-------------------------------------------------------------------------------------
-
-% \section{Certifications}
-
-% % \cventry{2017}{XUDZMGNZVXSK}{Machine Learning}{Coursera}{Stanford University}{}
-% %------------------------------------------------
-% \cventry{2017 - 2020}{CSCO13183181}{Cisco Certified Network Associate Routing and Switching (CCNA)}{Cisco}{}{}
-% %------------------------------------------------
-% \cventry{2017 - 2020}{99V21CSNE37310}{Certified Stormshield Network Expert (CSNE)}{Stormshield}{}{}
-% %------------------------------------------------
-% \cventry{2017 - 2020}{99V21CSNA96935}{Certified Stormshield Network Administrator (CSNA)}{Stormshield}{}{}
-% %------------------------------------------------
-
-%-------------------------------------------------------------------------------------
-%	LANGUAGES SECTION
-%-------------------------------------------------------------------------------------
-
+%------------------------------------------------------------------------------
 \section{Languages}
 
-\cvitemwithcomment{English}{Fluent}{Full professional proficiency}
-\cvitemwithcomment{French}{Native speaker}{Full professional proficiency}
+French (native) \,·\, English (full professional proficiency)
+
 \end{document}
